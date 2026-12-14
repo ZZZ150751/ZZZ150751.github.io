@@ -30,6 +30,7 @@ layout: personal
         {% if page.type == 'year' %}{{ page.date | date: '%Y' }}{% else %}{{ page.title | replace: '-', ' ' | capitalize | escape }}{% endif %}
       </h1>
     {% else %}
+      {% assign blog_list = true %}
       {% if paginator %}{% assign entries = paginator.posts %}{% endif %}
       <h1 data-zh="Zitong 的博客">{{ site.blog_name }}</h1>
       <p class="lead" data-zh="关于优化、在线学习、科学计算和模型架构的笔记。">{{ site.blog_description }}</p>
@@ -40,7 +41,7 @@ layout: personal
 {% for entry in entries limit: count %}
   {% assign destination = entry.redirect | default: entry.url %}
   <article class="entry">
-    {% if entry.illustration and page.url == '/blog/' %}
+    {% if blog_list and entry.illustration %}
       <img class="cover" src="{{ entry.illustration | relative_url }}" width="240" height="200" alt="">
     {% elsif entry.cover %}
       <img class="cover" src="{{ entry.cover | relative_url }}" width="240" height="200" alt="">
