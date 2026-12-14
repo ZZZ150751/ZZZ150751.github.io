@@ -5,6 +5,7 @@ layout: personal
 {% assign entries = site.posts %}
 {% assign count = 1 %}
 {% if page.permalink == '/' %}
+  {% assign blog_list = true %}
   {% if entries.size > 0 %}
     <div class="section-heading">
       <h2 data-zh="最近的文章">From the blog</h2>
