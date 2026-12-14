@@ -112,6 +112,7 @@
     const pre = code.closest("pre");
     const switchWrap = (enabled) => {
       pre.classList.toggle("wrap-lines", enabled);
+      pre.tabIndex = enabled ? -1 : 0;
       wrap.setAttribute("aria-pressed", String(enabled));
     };
     wrap.dataset.zh = "自动换行";
@@ -124,13 +125,47 @@
   }
 
   // Preserve the original plots. Let the reader inspect them at full size.
-  const viewer = document.createElement("dialog");
+  const viewer = document.querySelector(".plot-viewer");
   if (viewer.showModal) {
-    viewer.className = "plot-viewer";
-    viewer.innerHTML = '<form method="dialog"><button aria-label="Close" type="submit">×</button></form><img alt="">';
-    document.body.append(viewer);
+    const area = viewer.querySelector("#plot-area");
+    const enlarged = new Image();
+    enlarged.draggable = false;
+    area.append(enlarged);
+    const setZoom = (on, x = 0.5, y = 0.5) => {
+      viewer.toggleAttribute("data-enlarged", on);
+      area.tabIndex = on ? 0 : -1;
+      area.scrollLeft = on ? x * area.scrollWidth - area.clientWidth / 2 : 0;
+      area.scrollTop = on ? y * area.scrollHeight - area.clientHeight / 2 : 0;
+    };
+    viewer.querySelector(".plot-size").addEventListener("click", () => setZoom(!viewer.hasAttribute("data-enlarged")));
+    let drag = null;
+    let moved = false;
+    area.addEventListener("pointerdown", (event) => {
+      moved = false;
+      if (event.pointerType !== "mouse" || event.button !== 0 || event.target !== enlarged) return;
+      if (!viewer.hasAttribute("data-enlarged")) return;
+      drag = { x: event.clientX, y: event.clientY, left: area.scrollLeft, top: area.scrollTop };
+      enlarged.setPointerCapture(event.pointerId);
+    });
+    area.addEventListener("pointermove", (event) => {
+      if (!drag) return;
+      area.scrollLeft = drag.left + drag.x - event.clientX;
+      area.scrollTop = drag.top + drag.y - event.clientY;
+    });
+    area.addEventListener("pointerup", (event) => {
+      moved = drag && Math.hypot(drag.x - event.clientX, drag.y - event.clientY) > 4;
+      drag = null;
+    });
+    area.addEventListener("pointercancel", () => (drag = null));
+    enlarged.addEventListener("click", (event) => {
+      if (!moved) setZoom(!viewer.hasAttribute("data-enlarged"), event.offsetX / enlarged.width, event.offsetY / enlarged.height);
+    });
     viewer.addEventListener("click", (event) => {
       if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      drag = null;
+      setZoom(false);
     });
     for (const image of article.querySelectorAll("figure img")) {
       if (image.closest("a,button")) continue;
@@ -141,9 +176,10 @@
       image.before(zoom);
       zoom.append(image);
       zoom.addEventListener("click", () => {
-        const enlarged = viewer.querySelector("img");
         enlarged.src = image.currentSrc || image.src;
         enlarged.alt = image.alt;
+        area.style.aspectRatio = image.naturalWidth + " / " + image.naturalHeight;
+        viewer.querySelector("#plot-label").textContent = image.closest("figure").querySelector("figcaption")?.textContent || image.alt;
         viewer.showModal();
       });
     }

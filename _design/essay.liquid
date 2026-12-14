@@ -43,3 +43,19 @@ layout: personal
     {{ content }}
   </article>
 </div>
+<dialog class="plot-viewer" aria-labelledby="plot-label">
+  <form method="dialog">
+    <span id="plot-label" lang="{{ page.lang | default: 'en' }}"></span>
+    <button type="button" class="plot-size" aria-controls="plot-area">
+      <span class="zoom-in" data-zh="放大">Zoom in</span>
+      <span class="zoom-fit" data-zh="全图">Fit</span>
+    </button>
+    <button type="submit" class="plot-close">
+      <span class="visually-hidden" data-zh="关闭">Close</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 5 14 14M5 19 19 5"/>
+      </svg>
+    </button>
+  </form>
+  <div id="plot-area" role="region" aria-labelledby="plot-label" tabindex="-1"></div>
+</dialog>

@@ -224,26 +224,68 @@
   padding: 0;
   border: 0;
   background: white;
-  color: #182325;
-  max-width: 93vw;
+  color-scheme: light;
+  color: #192621;
+  width: min(96vw, 60rem, calc(110vh - 6rem));
+  width: min(96vw, 60rem, calc(110dvh - 6rem));
+  max-width: 96vw;
   max-height: 94vh;
-  overflow: auto;
+  max-height: 94dvh;
+  overflow: hidden;
 }
-.plot-viewer img {
-  width: min(84vw, 960px);
-  max-height: calc(92vh - 48px);
-  object-fit: contain;
-  display: block;
+.plot-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.plot-viewer form {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-bottom: 1px solid #dde3dd;
+  font: 510 0.91rem/1.4 var(--text);
+}
+#plot-label {
+  margin-right: auto;
+  text-wrap: balance;
 }
 .plot-viewer button {
-  display: block;
-  margin-left: auto;
-  font: 1.75rem/1 var(--text);
-  width: 44px;
-  height: 44px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: #206356;
+  min-width: 44px;
+  min-height: 44px;
 }
-.plot-viewer button:focus-visible {
-  outline-offset: -5px;
+.plot-size {
+  padding: 0 0.5rem;
+  font-weight: 610;
+}
+.plot-viewer:not([data-enlarged]) .zoom-fit,
+.plot-viewer[data-enlarged] .zoom-in {
+  display: none;
+}
+#plot-area {
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.plot-viewer :focus-visible {
+  outline: 2px solid #206356;
+  outline-offset: -3px;
+}
+.plot-viewer img {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  user-select: none;
+}
+.plot-viewer[data-enlarged] img {
+  width: 200%;
+  cursor: grab;
+}
+.plot-viewer[data-enlarged] img:active {
+  cursor: grabbing;
 }
 .plot-viewer::backdrop {
   background: #0e191bcc;
