@@ -1,0 +1,73 @@
+---
+layout: personal
+---
+{{ content }}
+{% assign entries = site.posts %}
+{% assign count = 1 %}
+{% if page.permalink == '/' %}
+  {% if entries.size > 0 %}
+    <div class="section-heading">
+      <h2 data-zh="最近的文章">From the blog</h2>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">
+        <span data-zh="全部文章">All posts</span>
+        <svg class="icon" aria-hidden="true">
+          <use href="#arrow"/>
+        </svg>
+      </a>
+    </div>
+  {% endif %}
+{% else %}
+  <header class="journal-heading">
+    {% if page.documents %}
+      {% assign entries = page.documents %}
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">
+        <svg class="icon reverse" aria-hidden="true">
+          <use href="#arrow"/>
+        </svg>
+        <span data-zh="全部文章">All posts</span>
+      </a>
+      <h1>
+        {% if page.type == 'year' %}{{ page.date | date: '%Y' }}{% else %}{{ page.title | replace: '-', ' ' | capitalize | escape }}{% endif %}
+      </h1>
+    {% else %}
+      {% if paginator %}{% assign entries = paginator.posts %}{% endif %}
+      <h1 data-zh="Zitong 的博客">{{ site.blog_name }}</h1>
+      <p class="lead" data-zh="关于优化、在线学习、科学计算和模型架构的笔记。">{{ site.blog_description }}</p>
+    {% endif %}
+  </header>
+  {% assign count = entries.size %}
+{% endif %}
+{% for entry in entries limit: count %}
+  {% assign destination = entry.redirect | default: entry.url %}
+  <article class="entry">
+    {% if entry.cover %}
+      <img class="cover" src="{{ entry.cover | relative_url }}" width="240" height="200" alt="">
+    {% endif %}
+    <div class="entry-copy">
+      <time datetime="{{ entry.date | date_to_xmlschema }}" data-zh="{{ entry.date | date: '%Y年%-m月%-d日' }}">
+        {{ entry.date | date: '%B %-d, %Y' }}
+      </time>
+      {% if page.permalink == '/' %}<h3>{% else %}<h2>{% endif %}
+      <a class="entry-link" href="{{ destination | relative_url }}" lang="{{ entry.lang | default: 'en' }}">{{ entry.title | escape }}</a>
+      {% if page.permalink == '/' %}</h3>{% else %}</h2>{% endif %}
+      <p
+        {% if entry.description_zh %}
+          data-zh="{{ entry.description_zh | escape }}"
+        {% endif %}
+      >
+        {{ entry.description | escape }}
+      </p>
+    </div>
+  </article>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+  <nav class="pages" aria-label="Blog pages">
+    {% if paginator.previous_page %}
+      <a class="text-link" href="{{ paginator.previous_page_path | relative_url }}" data-zh="上一页">Newer posts</a>
+    {% endif %}
+    <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}
+      <a class="text-link" href="{{ paginator.next_page_path | relative_url }}" data-zh="下一页">Older posts</a>
+    {% endif %}
+  </nav>
+{% endif %}

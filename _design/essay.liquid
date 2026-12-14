@@ -1,0 +1,45 @@
+---
+layout: personal
+---
+{% assign year = page.date | date: '%Y' %}
+{% assign minutes = content | strip_html | number_of_words | divided_by: 180.0 | ceil %}
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="paper-heading">
+  <div>
+    <a class="text-link" href="{{ '/blog/' | relative_url }}">
+      <svg class="icon reverse" aria-hidden="true">
+        <use href="#arrow"/>
+      </svg>
+      <span data-zh="全部文章">All posts</span>
+    </a>
+    <h1 lang="{{ page.lang | default: 'en' }}">{{ page.title | escape }}</h1>
+    {% if page.authors %}
+      <p class="paper-authors" lang="en">{{ page.authors | join: ', ' | escape }}</p>
+    {% endif %}
+    <div class="byline">
+      <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
+        <time datetime="{{ page.date | date_to_xmlschema }}" data-zh="{{ page.date | date: '%Y年%-m月%-d日' }}">
+          {{ page.date | date: '%B %-d, %Y' }}
+        </time>
+      </a>
+      <span data-zh="阅读约需 {{ minutes }} 分钟">{{ minutes }} min read</span>
+      {% for tag in page.tags %}
+        <a class="topic" href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}" lang="en">#{{ tag }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% if page.cover %}
+    <img class="cover" src="{{ page.cover | relative_url }}" alt="" width="240" height="200">
+  {% endif %}
+</header>
+<div class="reading">
+  <nav id="contents" aria-labelledby="contents-title" hidden>
+    <details open>
+      <summary id="contents-title" data-zh="文章目录">On this page</summary>
+      <ol lang="{{ page.lang | default: 'en' }}"></ol>
+    </details>
+  </nav>
+  <article class="prose" lang="{{ page.lang | default: 'en' }}" id="markdown-content">
+    {{ content }}
+  </article>
+</div>

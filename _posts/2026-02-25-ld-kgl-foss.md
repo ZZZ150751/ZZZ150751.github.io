@@ -1,8 +1,11 @@
 ---
-layout: post
+layout: essay
 title: "LD-KGL: What the Biggest Gradient Misses"
 date: 2026-02-25
 description: "What the two-dimensional Foss example teaches us about guiding neural networks toward singular solutions."
+description_zh: "从二维 Foss 算例出发，探讨如何利用奇异性在不同位置的变化，引导神经网络逼近奇异解。"
+cover: /assets/img/ld-kgl/foss_LD_KGL_error.png
+authors: [Zitong Zhang, Qixuan Wang, Hongbin Shi]
 published: true
 math: true
 tags: [scientific-computing, variational-problems]

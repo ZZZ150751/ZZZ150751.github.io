@@ -2,23 +2,24 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: Zitong Zhang
 first_name: Zitong
 middle_name:
 last_name: Zhang
-contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
-footer_text: >
- 
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+contact_note:
+description: >-
+  Zitong Zhang studies Data Science and Big Data Technology at Wuhan University.
+  Research interests include optimizers, online learning, scientific computing, and model architectures.
+footer_text:
+
+keywords: Zitong Zhang, Wuhan University, optimization, online learning, scientific computing, model architectures
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: zz.svg
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
-url: https://ZZZ150751.github.io # the base hostname & protocol for your site
-baseurl:  # the subpath of your site, e.g. /blog/. Leave blank for root
+url: https://zzz150751.github.io
+baseurl: "" # Served at the domain root
+github_url: https://github.com/ZZZ150751
 last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
@@ -134,7 +135,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Zitong's Blog  # blog_name will be displayed in your blog page
+blog_name: Zitong's Blog
 blog_description: Notes on optimization, online learning, scientific computing, and model architectures.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
@@ -216,6 +217,8 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
+# Site-specific layouts are separate from the gem's built-in templates.
+layouts_dir: _design
 include: ["_pages"]
 exclude:
   - AGENTS.md
@@ -334,6 +337,7 @@ terser:
 
 jekyll-archives:
   posts:
+    layout: writing
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
     permalinks:
       year: "/blog/:year/"

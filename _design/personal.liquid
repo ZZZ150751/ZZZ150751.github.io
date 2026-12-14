@@ -1,0 +1,117 @@
+---
+---
+{% assign name = site.first_name | append: ' ' | append: site.last_name %}
+{% assign summary = page.description | default: site.description | strip_html | strip %}
+{% capture heading %}{% if page.type == 'year' %}{{ page.date | date: '%Y' }}{% else %}{{ page.title }}{% endif %}{% endcapture %}
+{% capture title %}{% unless page.permalink == '/' %}{{ heading | escape }} · {% endunless %}{{ name | escape }}{% endcapture %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net; frame-src 'self' https:; connect-src 'self' https:"
+    >
+    <title>{{ title }}</title>
+    <meta name="author" content="{% if page.authors %}{{ page.authors | join: ', ' | escape }}{% else %}{{ name | escape }}{% endif %}">
+    <meta name="description" content="{{ summary | escape }}">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fcfbf7">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ summary | escape }}">
+    <meta property="og:type" content="{% if page.layout == 'essay' %}article{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    {% if page.cover %}<meta property="og:image" content="{{ page.cover | absolute_url }}">{% endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/img/zz.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.blog_name | escape }}" href="{{ '/feed.xml' | relative_url }}">
+    <link rel="preload" href="{{ '/assets/home/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link
+      rel="preload"
+      href="{{ '/assets/home/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="{{ '/assets/home/site.css' | relative_url | bust_file_cache }}">
+    <script src="{{ '/assets/home/site.js' | relative_url | bust_file_cache }}"></script>
+    {% if page.layout == 'essay' %}
+      <link rel="stylesheet" href="{{ '/assets/home/essay.css' | relative_url | bust_file_cache }}">
+      <script defer src="{{ '/assets/home/essay.js' | relative_url | bust_file_cache }}"></script>
+      {% if page.math and site.enable_math %}
+        {% include plugins/al_math_scripts.liquid %}
+      {% endif %}
+    {% endif %}
+    {% if page.redirect == true %}<meta http-equiv="refresh" content="3; url={{ '/' | relative_url }}">{% endif %}
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3.5 12h16m-7-7 7 7-7 7"/>
+      </symbol>
+      <symbol id="outbound" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13"/>
+      </symbol>
+    </svg>
+    <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+    <header class="masthead wrap" id="links">
+      <nav class="main-nav" aria-label="Main">
+        <a
+          href="{{ '/' | relative_url }}"
+          {% if page.permalink == '/' %}
+            aria-current="page"
+          {% endif %}
+          data-zh="主页"
+          >Home</a
+        >
+        <a
+          href="{{ '/blog/' | relative_url }}"
+          {% if page.url contains '/blog/' %}
+            aria-current="page"
+          {% endif %}
+          data-zh="博客"
+          >Blog</a
+        >
+        <a href="{{ site.github_url }}" target="_blank" rel="noopener"
+          >GitHub
+          <svg class="icon" aria-hidden="true">
+            <use href="#outbound"/>
+          </svg>
+        </a>
+      </nav>
+      <div class="preferences" hidden>
+        <button id="language-toggle" type="button" lang="zh-Hans" data-zh="EN">中文</button>
+        <button id="theme-toggle" type="button">
+          <span class="visually-hidden" data-zh="深色模式">Dark mode</span>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/>
+          </svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer class="colophon wrap">
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ name -}}
+      </span>
+      <div class="footer-links">
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="#top"
+          ><span data-zh="返回顶部">Back to top</span>
+          <svg class="icon up" aria-hidden="true">
+            <use href="#arrow"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
