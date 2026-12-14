@@ -2,7 +2,9 @@
 layout: personal
 ---
 {% assign year = page.date | date: '%Y' %}
-{% assign minutes = content | strip_html | number_of_words | divided_by: 180.0 | ceil %}
+{% assign rate = 180.0 %}
+{% if page.lang contains 'zh' %}{% assign rate = 320.0 %}{% endif %}
+{% assign minutes = content | strip_html | number_of_words: 'auto' | divided_by: rate | ceil %}
 <div class="reading-progress" aria-hidden="true"></div>
 <header class="paper-heading">
   <div>
@@ -14,7 +16,26 @@ layout: personal
     </a>
     <h1 lang="{{ page.lang | default: 'en' }}">{{ page.title | escape }}</h1>
     {% if page.authors %}
-      <p class="paper-authors" lang="en">{{ page.authors | join: ', ' | escape }}</p>
+      <div class="paper-credit">
+        <p class="paper-authors" lang="en">
+          {% for person in page.authors %}
+            <span>
+              {{- person | escape -}}
+              {%- unless forloop.last %},{% endunless -%}
+            </span>
+          {% endfor %}
+        </p>
+        {% if page.affiliation %}
+          <p
+            class="affiliation"
+            {% if page.affiliation_zh %}
+              data-zh="{{ page.affiliation_zh | escape }}"
+            {% endif %}
+          >
+            {{ page.affiliation | escape }}
+          </p>
+        {% endif %}
+      </div>
     {% endif %}
     <div class="byline">
       <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
@@ -28,8 +49,9 @@ layout: personal
       {% endfor %}
     </div>
   </div>
-  {% if page.cover %}
-    <img class="cover" src="{{ page.cover | relative_url }}" alt="" width="240" height="200">
+  {% assign cover = page.illustration | default: page.cover %}
+  {% if cover %}
+    <img class="cover" src="{{ cover | relative_url }}" alt="" width="240" height="200">
   {% endif %}
 </header>
 <div class="reading">

@@ -38,9 +38,20 @@
   margin: 1.4rem 1.8rem 0 0;
   width: 22%;
 }
+.paper-credit {
+  margin-bottom: 0.85rem;
+}
 .paper-authors {
   font: italic 1.24rem/1.5 var(--serif);
-  margin-bottom: 0.85rem;
+  text-wrap: balance;
+}
+.paper-authors span {
+  white-space: nowrap;
+}
+.affiliation {
+  font: 480 0.96rem/1.5 var(--text);
+  color: var(--body);
+  margin-top: 0.15rem;
 }
 .byline {
   display: flex;
@@ -174,6 +185,26 @@
 }
 .prose strong {
   font-weight: 680;
+}
+.prose:lang(zh) {
+  font-family: var(--serif);
+  line-height: 1.95;
+  text-align: start;
+}
+.paper-heading h1:lang(zh),
+.prose:lang(zh) :is(h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.36;
+  font-weight: 600;
+}
+.prose:lang(zh) p {
+  text-wrap: pretty;
+}
+.prose:lang(zh) :is(th, td) {
+  padding-inline: 0.6rem;
+}
+.prose:lang(zh) :is(a, code) {
+  overflow-wrap: anywhere;
 }
 .prose ol,
 .prose ul {
@@ -447,8 +478,27 @@ html:has(.plot-viewer[open]) {
   .paper-heading h1 {
     font-size: clamp(2.25rem, 6vw, 3.5rem);
   }
+  .paper-heading:has(.cover) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(26%, 10.5rem);
+    gap: 0 clamp(0.65rem, 3vw, 2rem);
+  }
+  .paper-heading:has(.cover) > div {
+    display: contents;
+  }
+  .paper-heading .text-link {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
   .paper-heading .cover {
-    display: none;
+    grid-area: 2/2;
+    width: 100%;
+    margin: 0;
+    float: none;
+  }
+  .paper-credit,
+  .byline {
+    grid-column: 1/-1;
   }
   .reading {
     display: block;
@@ -479,7 +529,7 @@ html:has(.plot-viewer[open]) {
     padding: 1.5rem 0 1.65rem;
   }
   .paper-heading h1 {
-    font-size: clamp(2.25rem, 9vw, 3.2rem);
+    font-size: clamp(1.8125rem, 9vw, 2.65rem);
     margin: 0.85rem 0 1rem;
   }
   .byline {
@@ -500,6 +550,9 @@ html:has(.plot-viewer[open]) {
   .paper-authors {
     font-size: 1.06rem;
   }
+  .affiliation {
+    font-size: 0.91rem;
+  }
   .prose pre {
     font-size: 0.82rem;
     padding: 1rem;
@@ -519,5 +572,65 @@ html:has(.plot-viewer[open]) {
   }
   .prose #references + ol {
     font-size: 1rem;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --ink: #111;
+    --body: #222;
+    --paper: white;
+    --link: #164b3b;
+    --rule: #bbb;
+    --muted: #444;
+    --soft: #eee;
+  }
+  .masthead,
+  .colophon,
+  .preferences,
+  .paper-heading :is(.text-link, .cover),
+  .reading-progress,
+  #contents,
+  .code-bar,
+  .plot-viewer {
+    display: none !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  body,
+  .reading,
+  .paper-heading {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .paper-heading {
+    padding-bottom: 1rem;
+  }
+  .paper-heading h1 {
+    font-size: 26pt;
+  }
+  .prose {
+    font-size: 11pt;
+    margin-top: 1.5rem;
+    line-height: 1.55;
+  }
+  .prose :is(h2, h3) {
+    break-after: avoid;
+    font-size: 17pt;
+  }
+  .prose :is(figure, table, iframe, mjx-container) {
+    break-inside: avoid;
+  }
+  .prose pre,
+  .prose pre * {
+    color: #222;
+    background: white;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 9pt;
   }
 }

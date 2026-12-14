@@ -40,7 +40,9 @@ layout: personal
 {% for entry in entries limit: count %}
   {% assign destination = entry.redirect | default: entry.url %}
   <article class="entry">
-    {% if entry.cover %}
+    {% if entry.illustration and page.url == '/blog/' %}
+      <img class="cover" src="{{ entry.illustration | relative_url }}" width="240" height="200" alt="">
+    {% elsif entry.cover %}
       <img class="cover" src="{{ entry.cover | relative_url }}" width="240" height="200" alt="">
     {% endif %}
     <div class="entry-copy">
